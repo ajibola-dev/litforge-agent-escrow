@@ -31,7 +31,7 @@
       <h1>Lock zkLTC.<br />Ship proof.<br /><em>Release on evidence.</em></h1>
       <p class="lede">
         A client funds a task for a named agent. The agent submits a proof hash.
-        The client approves, disputes to a named arbiter, or stays silent and the
+        The client approves, disputes to a named arbiter (bounded window; 50/50 timeout fallback in v2), or stays silent and the
         escrow auto-releases after the review window. Every settlement writes a
         reputation receipt on-chain.
       </p>
@@ -62,7 +62,7 @@
         <button id="withdrawBtn" class="btn btn-ghost" type="button" disabled>Withdraw</button>
         <a class="btn btn-ghost" href="https://faucet.testnet.liteforge.zeeve.net/" target="_blank" rel="noreferrer">Get test zkLTC</a>
       </div>
-      <p class="fineprint">Unaudited testnet MVP. Use a fresh wallet with no real funds. The named arbiter is trusted to resolve disputes fairly.</p>
+      <p class="fineprint">Unaudited testnet MVP. Use a fresh wallet with no real funds. The named arbiter is trusted inside a bounded response window (v2); if it expires unresolved, either party can settle 50/50. v1 contract archived: <a href="https://explorer.testnet.liteforge.zeeve.net/address/0x6cF4D698d1d1b4282CE04f70d689354fCCd98089" target="_blank" rel="noreferrer">0x6cF4…8089</a>.</p>
     </aside>
   </section>
 
@@ -84,6 +84,9 @@
         </label>
         <label>Review window (hours)
           <input name="reviewHours" type="number" min="1" max="720" value="24" required />
+        </label>
+        <label>Arbiter window (days)
+          <input name="arbiterDays" type="number" min="1" max="30" value="7" required />
         </label>
       </div>
       <label>Task specification <small>(hashed on-chain; keep the original)</small>

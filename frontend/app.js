@@ -9,16 +9,17 @@
   const ABI = [
     "function taskCount() view returns (uint256)",
     "function pendingWithdrawals(address) view returns (uint256)",
-    "function createTask(address agent, address arbiter, bytes32 metadataHash, string metadataURI, uint64 deadline, uint64 reviewPeriod) payable returns (uint256)",
+    "function createTask(address agent, address arbiter, bytes32 metadataHash, string metadataURI, uint64 deadline, uint64 reviewPeriod, uint64 arbiterWindow) payable returns (uint256)",
     "function submitProof(uint256 taskId, bytes32 proofHash, string proofURI)",
     "function approveTask(uint256 taskId)",
     "function claimAfterReview(uint256 taskId)",
     "function refundAfterDeadline(uint256 taskId)",
     "function disputeTask(uint256 taskId)",
     "function resolveDispute(uint256 taskId, uint256 agentBasisPoints)",
+    "function resolveDisputeByTimeout(uint256 taskId)",
     "function withdraw()",
-    "function getTask(uint256 taskId) view returns (tuple(address client, address agent, address arbiter, uint256 amount, bytes32 metadataHash, string metadataURI, bytes32 proofHash, string proofURI, uint64 createdAt, uint64 deadline, uint64 reviewPeriod, uint64 proofSubmittedAt, uint64 reviewEndsAt, uint8 state))",
-    "function getReputation(address agent) view returns (tuple(uint256 completedTasks, uint256 refundedTasks, uint256 disputedTasks, uint256 resolvedTasks, uint256 totalEarned, uint256 totalRefunded))",
+    "function getTask(uint256 taskId) view returns (tuple(address client, address agent, address arbiter, uint256 amount, bytes32 metadataHash, string metadataURI, bytes32 proofHash, string proofURI, uint64 createdAt, uint64 deadline, uint64 reviewPeriod, uint64 proofSubmittedAt, uint64 reviewEndsAt, uint64 arbiterWindow, uint64 disputedAt, uint64 arbiterDeadline, uint8 state))",
+    "function getReputation(address agent) view returns (tuple(uint256 completedTasks, uint256 refundedTasks, uint256 disputedTasks, uint256 resolvedTasks, uint256 timeoutResolvedTasks, uint256 totalEarned, uint256 totalRefunded))",
   ];
 
   const STATES = [
@@ -28,6 +29,7 @@
     { name: "Released", cls: "stamp-released" },
     { name: "Refunded", cls: "stamp-refunded" },
     { name: "Resolved", cls: "stamp-resolved" },
+    { name: "Resolved by timeout (50/50)", cls: "stamp-resolved" },
   ];
 
   const deployed = /^0x[0-9a-fA-F]{40}$/.test(cfg.contractAddress || "");
@@ -162,10 +164,12 @@
             : "");
       } else if (Number(t.state) === 1 && role === "agent" && now >= Number(t.reviewEndsAt)) {
         actions = '<button class="btn btn-amber btn-small" data-action="claim" data-id="' + id + '">Claim (review ended)</button>';
-      } else if (Number(t.state) === 2 && role === "arbiter") {
+      } else if (Number(t.state) === 2 && role === "arbiter" && now <= Number(t.arbiterDeadline)) {
         actions =
           '<input data-bps="' + id + '" type="number" min="0" max="100" step="1" placeholder="Agent share %" />' +
           '<button class="btn btn-amber btn-small" data-action="resolve" data-id="' + id + '">Resolve dispute</button>';
+      } else if (Number(t.state) === 2 && (role === "client" || role === "agent") && now > Number(t.arbiterDeadline)) {
+        actions = '<button class="btn btn-amber btn-small" data-action="timeout" data-id="' + id + '">Settle 50/50 (arbiter window expired)</button>';
       }
     }
 
@@ -182,6 +186,7 @@
       "<div><dt>Arbiter</dt><dd>" + short(t.arbiter) + "</dd></div>" +
       "<div><dt>Proof deadline</dt><dd>" + fmtTime(t.deadline) + "</dd></div>" +
       (Number(t.reviewEndsAt) ? "<div><dt>Review ends</dt><dd>" + fmtTime(t.reviewEndsAt) + "</dd></div>" : "") +
+      (Number(t.arbiterDeadline) ? "<div><dt>Arbiter deadline</dt><dd>" + fmtTime(t.arbiterDeadline) + "</dd></div>" : "") +
       "<div><dt>Spec hash</dt><dd>" + short(t.metadataHash) + "</dd></div>" +
       (t.proofHash !== ethers.ZeroHash ? "<div><dt>Proof hash</dt><dd>" + short(t.proofHash) + "</dd></div>" : "") +
       uriRow("Spec URI", t.metadataURI) +
@@ -218,6 +223,7 @@
         else if (action === "dispute") send("Dispute task #" + id, (c) => c.disputeTask(id));
         else if (action === "claim") send("Claim task #" + id, (c) => c.claimAfterReview(id));
         else if (action === "refund") send("Refund task #" + id, (c) => c.refundAfterDeadline(id));
+        else if (action === "timeout") send("Timeout-settle task #" + id + " (50/50)", (c) => c.resolveDisputeByTimeout(id));
         else if (action === "proof") {
           const text = document.querySelector('[data-proof-text="' + id + '"]').value.trim();
           const uri = document.querySelector('[data-proof-uri="' + id + '"]').value.trim();
@@ -298,11 +304,12 @@
     }
     const deadline = Math.floor(Date.now() / 1000) + Number(f.get("deadlineDays")) * 86400;
     const reviewPeriod = Number(f.get("reviewHours")) * 3600;
+    const arbiterWindow = Number(f.get("arbiterDays") || 7) * 86400;
     const metadataHash = ethers.keccak256(ethers.toUtf8Bytes(String(f.get("spec")).trim()));
     const value = ethers.parseEther(String(f.get("amount")));
     send("Fund task for " + short(agent), (c) =>
       c.createTask(agent, arbiter, metadataHash, String(f.get("metadataURI") || "").trim(),
-        deadline, reviewPeriod, { value }));
+        deadline, reviewPeriod, arbiterWindow, { value }));
   });
 
   $("reputationForm").addEventListener("submit", async (e) => {
@@ -317,7 +324,7 @@
       box.innerHTML =
         '<div class="rep-grid">' +
         cell(r.completedTasks, "Completed") + cell(r.refundedTasks, "Refunded") +
-        cell(r.disputedTasks, "Disputed") + cell(r.resolvedTasks, "Resolved") +
+        cell(r.disputedTasks, "Disputed") + cell(r.resolvedTasks, "Resolved") + cell(r.timeoutResolvedTasks, "Timeout-resolved") +
         cell(fmtZk(r.totalEarned), "Total earned") + cell(fmtZk(r.totalRefunded), "Total refunded") +
         "</div>" +
         '<p class="role-note">Record for ' + esc(short(addr)) + " · read live from contract.</p>";

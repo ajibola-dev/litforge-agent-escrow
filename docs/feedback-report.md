@@ -82,3 +82,27 @@ suite (15/15) but were not run live, because the minimum review period is
 - Technical feedback on the escrow/dispute design.
 - Ecosystem directory listing once the public demo is live.
 - Guidance on mainnet readiness expectations for agent/payment infra.
+
+## Community feedback
+
+- 2026-12-23 04:52 WAT: ForgeEscrow intro posted in LitVM Official
+  Telegram (t.me/litecoinvm) Dev Chat topic as @devajibola, asking for
+  feedback on the dispute/arbiter design and a possible reputation read
+  API, offering links and a public demo task on request. Note: the
+  first version containing three links was auto-deleted by the group's
+  anti-spam filter (new member); the no-links version survived.
+  Replies: none yet at posting time — log here as they arrive.
+- 2026-12-23: X launch thread from @devajibola with generated demo
+  video follow-up; correction reply tagging official @LitecoinVM.
+- 2026-12-23: ForgeEscrow added to devajibola.me portfolio (project 06).
+
+- 2026-12-23: ForgeEscrow v2 deployed on LiteForge at
+  0x6490B873e06419fDB04E50326AbeBa3c01223EeF (source verified,
+  Pass - Verified), fixing the v1 arbiter-disappears lock with a bounded
+  arbiter window (1-30 days) and 50/50 timeout fallback. Live demo:
+  task A approved/released, task B dispute resolved 70/30 in-window,
+  task C disputed with 1-day window left unresolved to demonstrate the
+  timeout after 2026-12-24T04:11:25Z (not yet settled live). Frontend
+  redeployed to v2 (Vercel dpl_7Sxh8Y4HuFgQP5VoZAE6xAa8c7YQ READY);
+  v1 contract remains live as archive. Full tx list in
+  docs/live-proof.json (v2 section).

@@ -29,7 +29,9 @@ connection details have not been published by LitVM — nothing here assumes the
 
 ## Live on LiteForge (2026-12-23)
 
-- Contract: [`0x6cF4D698d1d1b4282CE04f70d689354fCCd98089`](https://explorer.testnet.liteforge.zeeve.net/address/0x6cF4D698d1d1b4282CE04f70d689354fCCd98089) — **source verified** on the LiteForge explorer.
+- **v2 contract (current):** [`0x6490B873e06419fDB04E50326AbeBa3c01223EeF`](https://explorer.testnet.liteforge.zeeve.net/address/0x6490B873e06419fDB04E50326AbeBa3c01223EeF) — **source verified** (Pass - Verified). Deployment tx [0xdf4ff41545f0a1a10321b769f53bddb7a89e827cb21296658b99d983d70d05e9](https://explorer.testnet.liteforge.zeeve.net/tx/0xdf4ff41545f0a1a10321b769f53bddb7a89e827cb21296658b99d983d70d05e9) (block 84205806, 1757712 gas). Frontend points at v2.
+- v2 demo: Task A approved/released/withdrawn; Task B disputed and arbiter-resolved 70/30 in-window, both withdrew; Task C disputed with a 1-day arbiter window, **unresolved** — 50/50 timeout settlement becomes available after arbiterDeadline 1798085485 (2026-12-24T04:11:25Z). Timeout settlement has **not** been run live yet.
+- **v1 contract (archived, still live):** [`0x6cF4D698d1d1b4282CE04f70d689354fCCd98089`](https://explorer.testnet.liteforge.zeeve.net/address/0x6cF4D698d1d1b4282CE04f70d689354fCCd98089) — **source verified** on the LiteForge explorer.
 - Deployment tx: [0x0885045e480c8365b32c49cf41356c353dda771dcf9ee688df74b97289b9fe54](https://explorer.testnet.liteforge.zeeve.net/tx/0x0885045e480c8365b32c49cf41356c353dda771dcf9ee688df74b97289b9fe54) (block 84187895, 1536845 gas).
 - Demo proof: Task #1 (0.001 zkLTC) funded → proof → approved → agent withdrew. Task #2 (0.001 zkLTC) funded → proof → disputed → arbiter resolved 70% agent / 30% client → both withdrew. Agent reputation after: 1 completed, 1 disputed, 1 resolved, 0.0017 zkLTC earned.
 - Live demo: https://forgeescrow-litvm.vercel.app
@@ -110,16 +112,31 @@ again — double settlement is impossible by construction and covered by tests.
 - **Stuck-fund paths.** Every non-terminal state has an exit that does not
   require the counterparty's cooperation, except `Disputed`, which requires
   the arbiter. If the arbiter disappears, disputed funds stay locked. This is
-  the MVP's sharpest edge; a production version should add an arbiter-timeout
-  fallback (e.g. default split or client refund after N days).
+  the MVP's sharpest edge in v1; **v2 fixes it** with a bounded arbiter
+  window and a 50/50 timeout fallback (see v2 section below).
 - Native zkLTC only; no ERC-20 support, no fees, no partial proof milestones.
 - Timestamps use `block.timestamp` — fine at day/hour granularity.
+
+## v2 — arbiter-timeout fallback (DEPLOYED 2026-12-23)
+
+`contracts/LiteForgeAgentEscrowV2.sol` fixes v1's sharpest edge: disputed
+funds locking forever if the arbiter disappears. Tasks agree an arbiter
+response window at creation (1–30 days, 7 recommended); if the arbiter
+has not resolved by `arbiterDeadline`, either party can trigger a fixed
+50/50 pull-payment fallback (`resolveDisputeByTimeout`), recorded
+distinctly in reputation as `timeoutResolvedTasks`. Design rationale,
+gaming analysis, and the v1→v2 migration note:
+[`docs/v2-arbiter-timeout.md`](docs/v2-arbiter-timeout.md).
+
+**v2 is live** at `0x6490B873e06419fDB04E50326AbeBa3c01223EeF` and the frontend
+points at it; v1 remains live as an archive. Tests:
+`test/LiteForgeAgentEscrowV2.test.js` (24 tests; full suite 39 passing).
 
 ## Local setup
 
 ```bash
 npm install
-npm test            # Hardhat suite (15 tests)
+npm test            # Hardhat suite (39 tests: 15 v1 + 24 v2)
 npm run compile
 npm run demo:local  # deploy + fund + proof + approve + withdraw on local Hardhat
 npm run preview     # static frontend at http://localhost:4173
