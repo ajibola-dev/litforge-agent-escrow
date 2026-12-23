@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ForgeEscrow — agent task escrow on LiteForge</title>
+<meta name="description" content="Lock zkLTC, ship proof, release on evidence. Testnet-only AI-agent task escrow for LitVM LiteForge." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">Ł</span>
+    <div>
+      <strong>ForgeEscrow</strong>
+      <small>LitVM LiteForge · Chain 4441 · testnet only</small>
+    </div>
+  </div>
+  <div class="wallet-box">
+    <span id="accountLabel" class="account-label">No wallet connected</span>
+    <button id="connectBtn" class="btn btn-amber" type="button">Connect wallet</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">AI-agent settlement desk</p>
+      <h1>Lock zkLTC.<br />Ship proof.<br /><em>Release on evidence.</em></h1>
+      <p class="lede">
+        A client funds a task for a named agent. The agent submits a proof hash.
+        The client approves, disputes to a named arbiter, or stays silent and the
+        escrow auto-releases after the review window. Every settlement writes a
+        reputation receipt on-chain.
+      </p>
+      <ol class="flow">
+        <li><span>01</span> Fund task</li>
+        <li><span>02</span> Submit proof</li>
+        <li><span>03</span> Approve · dispute · auto-release</li>
+        <li><span>04</span> Withdraw + reputation</li>
+      </ol>
+    </div>
+
+    <aside class="receipt status-receipt" aria-label="Deployment status">
+      <div class="receipt-head">
+        <span>SETTLEMENT RECEIPT</span><span>№ 4441</span>
+      </div>
+      <dl class="receipt-rows">
+        <div><dt>Network</dt><dd>LitVM LiteForge</dd></div>
+        <div><dt>Gas token</dt><dd>zkLTC (testnet, no value)</dd></div>
+        <div><dt>Contract</dt><dd id="contractLabel">Not deployed yet</dd></div>
+        <div><dt>Tasks on-chain</dt><dd id="taskCountLabel">—</dd></div>
+        <div><dt>Your pending withdrawal</dt><dd id="pendingLabel">—</dd></div>
+      </dl>
+      <div id="statusBanner" class="status-banner" role="status">
+        Checking deployment configuration…
+      </div>
+      <div class="receipt-actions">
+        <button id="switchBtn" class="btn btn-ghost" type="button">Add / switch to LiteForge</button>
+        <button id="withdrawBtn" class="btn btn-ghost" type="button" disabled>Withdraw</button>
+        <a class="btn btn-ghost" href="https://faucet.testnet.liteforge.zeeve.net/" target="_blank" rel="noreferrer">Get test zkLTC</a>
+      </div>
+      <p class="fineprint">Unaudited testnet MVP. Use a fresh wallet with no real funds. The named arbiter is trusted to resolve disputes fairly.</p>
+    </aside>
+  </section>
+
+  <section class="columns">
+    <form id="createForm" class="panel" autocomplete="off">
+      <h2><span class="panel-index">A</span> Fund a task</h2>
+      <label>Agent address
+        <input name="agent" placeholder="0x…" required spellcheck="false" />
+      </label>
+      <label>Arbiter address <small>(independent of client &amp; agent)</small>
+        <input name="arbiter" placeholder="0x…" required spellcheck="false" />
+      </label>
+      <div class="field-row">
+        <label>Amount (zkLTC)
+          <input name="amount" type="number" min="0" step="any" placeholder="0.01" required />
+        </label>
+        <label>Proof deadline (days)
+          <input name="deadlineDays" type="number" min="1" max="180" value="7" required />
+        </label>
+        <label>Review window (hours)
+          <input name="reviewHours" type="number" min="1" max="720" value="24" required />
+        </label>
+      </div>
+      <label>Task specification <small>(hashed on-chain; keep the original)</small>
+        <textarea name="spec" rows="3" placeholder="e.g. Produce a verified summary of X with sources…" required></textarea>
+      </label>
+      <label>Specification URI <small>(optional)</small>
+        <input name="metadataURI" placeholder="ipfs://… or https://…" spellcheck="false" />
+      </label>
+      <button class="btn btn-amber btn-wide" type="submit" id="createBtn" disabled>Lock escrow</button>
+    </form>
+
+    <div class="panel">
+      <h2><span class="panel-index">B</span> Agent reputation</h2>
+      <form id="reputationForm" autocomplete="off">
+        <label>Agent address
+          <input name="agent" placeholder="0x…" required spellcheck="false" />
+        </label>
+        <button class="btn btn-ghost btn-wide" type="submit" id="reputationBtn" disabled>Read on-chain record</button>
+      </form>
+      <div id="reputationResult" class="reputation-result">
+        <p class="empty-note">No record loaded. Reputation is read live from the contract — completed, refunded, disputed and resolved tasks, plus total zkLTC earned.</p>
+      </div>
+
+      <h2 class="subhead"><span class="panel-index">C</span> Transaction log</h2>
+      <ul id="txLog" class="tx-log">
+        <li class="empty-note">Nothing sent yet this session.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="board">
+    <div class="board-head">
+      <h2>Task ledger</h2>
+      <button id="refreshBtn" class="btn btn-ghost" type="button">Refresh from chain</button>
+    </div>
+    <div id="taskBoard" class="task-board">
+      <p class="empty-note">Waiting for contract configuration…</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>ForgeEscrow · testnet MVP for the LitVM Builders Program · zkLTC here has no monetary value ·
+  <a href="https://explorer.testnet.liteforge.zeeve.net" target="_blank" rel="noreferrer">LiteForge explorer</a></p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

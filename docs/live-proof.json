@@ -1,0 +1,132 @@
+{
+  "network": "LitVM LiteForge testnet",
+  "chainId": 4441,
+  "rpc": "https://rpc.testnet.liteforge.zeeve.net/",
+  "explorer": "https://explorer.testnet.liteforge.zeeve.net",
+  "faucet": {
+    "amount": "0.05 zkLTC",
+    "recipient": "0x9B95dFfD702394Df0559Bb9c37208095C0dAee01",
+    "hash": "0x299bab4074446a15d3f450d6bae973fe905b17807149a59771c227fdbd4e2a08",
+    "explorer": "https://explorer.testnet.liteforge.zeeve.net/tx/0x299bab4074446a15d3f450d6bae973fe905b17807149a59771c227fdbd4e2a08"
+  },
+  "wallets": {
+    "client": "0x9B95dFfD702394Df0559Bb9c37208095C0dAee01",
+    "agent": "0x8C591C5326830bb5270f5Ce91F204612541a5338",
+    "arbiter": "0x076fd6703D74740767D9128cf03934904EcAdc62"
+  },
+  "transactions": {
+    "fundAgent": {
+      "hash": "0x5266c169e053522394c925e74febe1710cfff8069f1b00fd8204de813781cfc9",
+      "explorer": "https://explorer.testnet.liteforge.zeeve.net/tx/0x5266c169e053522394c925e74febe1710cfff8069f1b00fd8204de813781cfc9",
+      "blockNumber": 84187899,
+      "gasUsed": "21188"
+    },
+    "fundArbiter": {
+      "hash": "0x18c3d436cfe6e057642638dcc63bff48938f2021f5dbf77f326122b3d915d86f",
+      "explorer": "https://explorer.testnet.liteforge.zeeve.net/tx/0x18c3d436cfe6e057642638dcc63bff48938f2021f5dbf77f326122b3d915d86f",
+      "blockNumber": 84187903,
+      "gasUsed": "21188"
+    },
+    "task1Create": {
+      "hash": "0x7403faea0bfe1871803bc20d1319cd325b72ff1fd89591bf8f8ed7875161704b",
+      "explorer": "https://explorer.testnet.liteforge.zeeve.net/tx/0x7403faea0bfe1871803bc20d1319cd325b72ff1fd89591bf8f8ed7875161704b",
+      "blockNumber": 84187907,
+      "gasUsed": "209755"
+    },
+    "task1Proof": {
+      "hash": "0xac8c577767ea6fc3738cc11551e2aa0e78676d901881d02cdf98c20f778875f6",
+      "explorer": "https://explorer.testnet.liteforge.zeeve.net/tx/0xac8c577767ea6fc3738cc11551e2aa0e78676d901881d02cdf98c20f778875f6",
+      "blockNumber": 84187911,
+      "gasUsed": "103368"
+    },
+    "task1Approve": {
+      "hash": "0xd77b5988c25e3ed9e0dacd58df75d48936cbb1b32b4556e884399b9db6a2d8f8",
+      "explorer": "https://explorer.testnet.liteforge.zeeve.net/tx/0xd77b5988c25e3ed9e0dacd58df75d48936cbb1b32b4556e884399b9db6a2d8f8",
+      "blockNumber": 84187915,
+      "gasUsed": "104947"
+    },
+    "task1AgentWithdraw": {
+      "hash": "0x99937a9745322a8429c26d93e09bda9deadccf3b14c7db7fde7c45d921fcefc0",
+      "explorer": "https://explorer.testnet.liteforge.zeeve.net/tx/0x99937a9745322a8429c26d93e09bda9deadccf3b14c7db7fde7c45d921fcefc0",
+      "blockNumber": 84187919,
+      "gasUsed": "32545"
+    },
+    "task2Create": {
+      "hash": "0x150ce1feacc89a3b948b7ebde91d72edc08770718710267d2b1d56ffea51da74",
+      "explorer": "https://explorer.testnet.liteforge.zeeve.net/tx/0x150ce1feacc89a3b948b7ebde91d72edc08770718710267d2b1d56ffea51da74",
+      "blockNumber": 84187923,
+      "gasUsed": "192655"
+    },
+    "task2Proof": {
+      "hash": "0x4a7f661489bca6113a7ee9fe9eac72b10685f2468d96a8c055f16b0cb2c98cc6",
+      "explorer": "https://explorer.testnet.liteforge.zeeve.net/tx/0x4a7f661489bca6113a7ee9fe9eac72b10685f2468d96a8c055f16b0cb2c98cc6",
+      "blockNumber": 84187927,
+      "gasUsed": "103356"
+    },
+    "task2Dispute": {
+      "hash": "0xdad4cd7ae8d53dcc565cb983c899d51f5ca29fb64decec8bdd55508a3a1ca59d",
+      "explorer": "https://explorer.testnet.liteforge.zeeve.net/tx/0xdad4cd7ae8d53dcc565cb983c899d51f5ca29fb64decec8bdd55508a3a1ca59d",
+      "blockNumber": 84187931,
+      "gasUsed": "57762"
+    },
+    "task2Resolve70PercentAgent": {
+      "hash": "0xad50dcf9dd787e57124fd3d1277804706d7690c03bcd8b2565e1ee2db144cd8a",
+      "explorer": "https://explorer.testnet.liteforge.zeeve.net/tx/0xad50dcf9dd787e57124fd3d1277804706d7690c03bcd8b2565e1ee2db144cd8a",
+      "blockNumber": 84187935,
+      "gasUsed": "135097"
+    },
+    "task2AgentWithdraw": {
+      "hash": "0xb6c63ba34b79fdee485a203fbb7209073ce185cef7e7ceae5d70db58836aa627",
+      "explorer": "https://explorer.testnet.liteforge.zeeve.net/tx/0xb6c63ba34b79fdee485a203fbb7209073ce185cef7e7ceae5d70db58836aa627",
+      "blockNumber": 84187939,
+      "gasUsed": "32545"
+    },
+    "task2ClientWithdraw": {
+      "hash": "0xd45baaae59af7c3dd00ec4d09871dbc83f1eb0918a479e1ffef1202b732e20ab",
+      "explorer": "https://explorer.testnet.liteforge.zeeve.net/tx/0xd45baaae59af7c3dd00ec4d09871dbc83f1eb0918a479e1ffef1202b732e20ab",
+      "blockNumber": 84187942,
+      "gasUsed": "32545"
+    }
+  },
+  "startedAt": "2026-12-23T02:56:19.192Z",
+  "contract": {
+    "name": "LiteForgeAgentEscrow",
+    "address": "0x6cF4D698d1d1b4282CE04f70d689354fCCd98089",
+    "explorer": "https://explorer.testnet.liteforge.zeeve.net/address/0x6cF4D698d1d1b4282CE04f70d689354fCCd98089",
+    "deploymentHash": "0x0885045e480c8365b32c49cf41356c353dda771dcf9ee688df74b97289b9fe54",
+    "deploymentExplorer": "https://explorer.testnet.liteforge.zeeve.net/tx/0x0885045e480c8365b32c49cf41356c353dda771dcf9ee688df74b97289b9fe54",
+    "blockNumber": 84187895,
+    "gasUsed": "1536845",
+    "sourceVerified": true,
+    "verification": "Pass - Verified (Blockscout verifysourcecode, Solidity v0.8.19+commit.7dd6d404, optimizer 200 runs, paris EVM)"
+  },
+  "demo": {
+    "task1": {
+      "id": "1",
+      "amount": "0.001 zkLTC",
+      "outcome": "released to agent"
+    },
+    "task2": {
+      "id": "2",
+      "amount": "0.001 zkLTC",
+      "outcome": "disputed and resolved 70% agent / 30% client"
+    },
+    "agentReputation": {
+      "completedTasks": "1",
+      "refundedTasks": "0",
+      "disputedTasks": "1",
+      "resolvedTasks": "1",
+      "totalEarned": "0.0017 zkLTC",
+      "totalRefunded": "0.0003 zkLTC"
+    }
+  },
+  "balancesAfter": {
+    "client": "0.03827823115 zkLTC",
+    "agent": "0.00669728186 zkLTC",
+    "arbiter": "0.00499864903 zkLTC",
+    "contract": "0.0 zkLTC"
+  },
+  "completedAt": "2026-12-23T02:56:33.270Z",
+  "demoUrl": "https://forgeescrow-litvm.vercel.app",
+  "repository": "https://github.com/ajibola-dev/litforge-agent-escrow"
+}
