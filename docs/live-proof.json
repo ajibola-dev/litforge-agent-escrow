@@ -209,6 +209,24 @@
         "explorer": "https://explorer.testnet.liteforge.zeeve.net/tx/0x19659af30103263cc46e332acec64a548ed4b5780fb865a6b60d7c1cbcddea1e",
         "blockNumber": 84205873,
         "gasUsed": "46528"
+      },
+      "taskCTimeoutResolve": {
+        "hash": "0xa4a0de49c935ca66769189d22a90446452a064f9d1a6c3d80998d0a2da5614ca",
+        "explorer": "https://explorer.testnet.liteforge.zeeve.net/tx/0xa4a0de49c935ca66769189d22a90446452a064f9d1a6c3d80998d0a2da5614ca",
+        "blockNumber": 84553157,
+        "gasUsed": "117489"
+      },
+      "taskCClientWithdraw": {
+        "hash": "0x2496ba5eca0d2012591c2804c70aa2593fe587cc83a07cd91a5136401835c5bb",
+        "explorer": "https://explorer.testnet.liteforge.zeeve.net/tx/0x2496ba5eca0d2012591c2804c70aa2593fe587cc83a07cd91a5136401835c5bb",
+        "blockNumber": 84553165,
+        "gasUsed": "32545"
+      },
+      "taskCAgentWithdraw": {
+        "hash": "0x4faa183d406dca8cf9cd291bb15a77cd2689bd46bacc986a321b317e11fab543",
+        "explorer": "https://explorer.testnet.liteforge.zeeve.net/tx/0x4faa183d406dca8cf9cd291bb15a77cd2689bd46bacc986a321b317e11fab543",
+        "blockNumber": 84553173,
+        "gasUsed": "32545"
       }
     },
     "contract": {
@@ -235,27 +253,29 @@
       "taskC": {
         "id": "3",
         "amount": "0.001 zkLTC",
-        "outcome": "disputed, arbiter window 1 day, UNRESOLVED \u2014 timeout settlement pending after arbiterDeadline",
+        "outcome": "disputed, arbiter window 1 day expired unresolved, settled 50/50 by resolveDisputeByTimeout on 2026-12-24, both withdrew 0.0005 zkLTC",
         "arbiterWindowSeconds": 86400,
         "disputedAt": 1797999085,
         "arbiterDeadline": 1798085485,
-        "arbiterDeadlineISO": "2026-12-24T04:11:25.000Z"
+        "arbiterDeadlineISO": "2026-12-24T04:11:25.000Z",
+        "timeoutSettledAt": "2026-12-24T04:22:02.185Z",
+        "state": "ResolvedByTimeout"
       },
       "agentReputation": {
         "completedTasks": "1",
         "refundedTasks": "0",
         "disputedTasks": "2",
         "resolvedTasks": "1",
-        "timeoutResolvedTasks": "0",
-        "totalEarned": "1700000000000000",
-        "totalRefunded": "300000000000000"
+        "timeoutResolvedTasks": "1",
+        "totalEarned": "2200000000000000",
+        "totalRefunded": "800000000000000"
       }
     },
     "balancesAfter": {
-      "client": "0.03555153975 zkLTC",
-      "agent": "0.00839203416 zkLTC",
+      "client": "0.03605003941 zkLTC",
+      "agent": "0.00889170871 zkLTC",
       "arbiter": "0.00499727707 zkLTC",
-      "contract": "0.001 zkLTC"
+      "contract": "0.0 zkLTC"
     },
     "frontend": {
       "url": "https://forgeescrow-litvm.vercel.app",

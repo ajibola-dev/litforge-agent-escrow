@@ -102,7 +102,21 @@ suite (15/15) but were not run live, because the minimum review period is
   arbiter window (1-30 days) and 50/50 timeout fallback. Live demo:
   task A approved/released, task B dispute resolved 70/30 in-window,
   task C disputed with 1-day window left unresolved to demonstrate the
-  timeout after 2026-12-24T04:11:25Z (not yet settled live). Frontend
+  timeout after 2026-12-24T04:11:25Z. Frontend
   redeployed to v2 (Vercel dpl_7Sxh8Y4HuFgQP5VoZAE6xAa8c7YQ READY);
   v1 contract remains live as archive. Full tx list in
   docs/live-proof.json (v2 section).
+- 2026-12-24: Task C timeout settlement completed live. After
+  arbiterDeadline 1798085485 (2026-12-24T04:11:25Z) passed with the
+  dispute still unresolved, `resolveDisputeByTimeout(3)` settled it
+  50/50 — tx
+  0xa4a0de49c935ca66769189d22a90446452a064f9d1a6c3d80998d0a2da5614ca
+  (block 84553157, 117,489 gas). Client withdrew 0.0005 zkLTC (tx
+  0x2496ba5eca0d2012591c2804c70aa2593fe587cc83a07cd91a5136401835c5bb,
+  block 84553165) and agent withdrew 0.0005 zkLTC (tx
+  0x4faa183d406dca8cf9cd291bb15a77cd2689bd46bacc986a321b317e11fab543,
+  block 84553173). Verified after: task state ResolvedByTimeout,
+  agent reputation 1 completed / 2 disputed / 1 resolved /
+  1 timeout-resolved, 0.0022 zkLTC earned, 0.0008 zkLTC refunded,
+  pending withdrawals 0, contract balance 0. All three v2 demo paths
+  (approve, arbiter resolve, arbiter timeout) are now proven live.
